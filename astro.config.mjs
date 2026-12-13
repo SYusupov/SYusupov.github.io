@@ -1,6 +1,7 @@
 // @ts-check
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { oldEventRedirects } from './src/lib/old-addresses.ts';
 
 // Tests build the site from tests/fixtures/content (CONTENT_ROOT) into their own folders,
 // so the real content published by the admin never decides whether tests pass.
@@ -11,6 +12,9 @@ export default defineConfig({
   trailingSlash: 'always',
   outDir: fixtureBuild ? './dist-test' : './dist',
   cacheDir: fixtureBuild ? './.astro-cache-test' : './.astro-cache',
+  // Old event addresses Google still asks for lead to the page that replaced them (see the module).
+  // The fixture content has none of the target events, so its builds go without them.
+  redirects: fixtureBuild ? {} : oldEventRedirects(),
   i18n: {
     locales: ['ru', 'uz', 'en'],
     defaultLocale: 'ru',
